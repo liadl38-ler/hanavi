@@ -1,0 +1,30 @@
+name: Build Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:win
+      - run: cd dist && zip -qr ../HaNavi-Windows.zip HaNavi-win32-x64
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "הנביא – גרסה 1.0.${{ github.run_number }}"
+          body: "להורדה: לחצו על HaNavi-Windows.zip למטה, חלצו את הקובץ והפעילו את HaNavi.exe."
+          files: HaNavi-Windows.zip
+          make_latest: true

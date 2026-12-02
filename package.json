@@ -1,0 +1,25 @@
+{
+  "name": "hanavi",
+  "productName": "HaNavi",
+  "version": "1.0.0",
+  "description": "הנביא - משחק RPG על נביאי התנ\"ך",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "data": "python3 -I tools/build_data.py",
+    "art": "python3 -I tools/make_art.py",
+    "build": "npm run data && esbuild src/main.js --bundle --format=iife --outfile=app/game.js --minify --loader:.json=json",
+    "test": "node --test tests/*.test.js",
+    "start": "electron .",
+    "dist:win": "npm run build && electron-packager . HaNavi --platform=win32 --arch=x64 --out=dist --overwrite --asar --ignore=\"^/(src|tools|tests|dist|data|electron-cache|node_modules|release)\" --ignore=\"\\\\.map$\" --app-copyright=\"Hanavi\" --win32metadata.ProductName=HaNavi --win32metadata.FileDescription=HaNavi",
+    "dist:linux": "npm run build && electron-packager . HaNavi --platform=linux --arch=x64 --out=dist --overwrite --asar --ignore=\"^/(src|tools|tests|dist|data|electron-cache|node_modules|release)\" --ignore=\"\\\\.map$\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "@fontsource/assistant": "^5.2.5",
+    "@fontsource/frank-ruhl-libre": "^5.2.5",
+    "electron": "^38.2.0",
+    "esbuild": "^0.25.10",
+    "phaser": "^4.2.1"
+  }
+}

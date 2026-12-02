@@ -1,0 +1,85 @@
+"""Character looks: robe, sash, skin, hair, headgear, beard, staff."""
+
+def hx(c, a=255):
+    c = c.lstrip("#")
+    return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), a)
+
+SKIN = {"a": "#d9a477", "b": "#c98e5e", "c": "#b07a4f", "d": "#8e5d3b"}
+L = lambda robe, sash, skin, hair, head, hc, beard=False, staff=False, old=False: dict(
+    robe=robe, sash=sash, skin=SKIN[skin], hair="#d8d4cc" if old else hair, head=head, hc=hc, beard=beard, staff=staff)
+
+LOOKS = {
+    # ── playable prophets ──
+    "moshe": L("#e6dcc4", "#3b5b8c", "b", "#5a3a22", "hood", "#8c3b3b", True, True, old=True),
+    "shmuel": L("#d8d0bc", "#4a6a9a", "b", "#3a2616", "none", "", True, True),
+    "natan": L("#3b5b8c", "#d8b45a", "a", "#2a1d14", "turban", "#e6dcc4", True, True),
+    "eliyahu": L("#7a5a3a", "#3a2a1a", "c", "#2a1d14", "none", "", True, True),
+    "amos": L("#8a7a5a", "#5a3a22", "c", "#5a3a22", "cap", "#6b5a3a", True, True),
+    "yeshayahu": L("#5b3b7a", "#d8b45a", "a", "#3a2616", "turban", "#d8d0bc", True, True),
+    "yirmiyahu": L("#6b6b6b", "#8c3b3b", "b", "#3a2616", "hood", "#4a4a4a", True, True),
+    "yechezkel": L("#2f6f6a", "#d8b45a", "b", "#2a1d14", "turban", "#2f6f6a", True, True),
+    "chaggai": L("#a8782e", "#3b5b8c", "a", "#5a3a22", "turban", "#e6dcc4", True, True, old=True),
+    # ── prophets met on the way ──
+    "aharon": L("#ece6d2", "#3b5b8c", "b", "#5a3a22", "turban", "#ffffff", True, False, old=True),
+    "miriam": L("#4f8fb8", "#d8b45a", "b", "#2a1d14", "veil", "#8c3b3b"),
+    "yehoshua": L("#8c3b3b", "#6b5a3a", "b", "#3a2616", "cap", "#7a6a4a", True),
+    "pinchas": L("#ece6d2", "#8c3b3b", "b", "#2a1d14", "turban", "#ffffff", True),
+    "devorah": L("#4f6b3a", "#d8b45a", "b", "#2a1d14", "veil", "#a8782e"),
+    "elkana": L("#7a5a3a", "#4f6b3a", "a", "#5a3a22", "turban", "#a8782e", True),
+    "chana": L("#3b5b8c", "#e6dcc4", "a", "#2a1d14", "veil", "#d8d0bc"),
+    "eli": L("#ece6d2", "#5b3b7a", "a", "", "turban", "#ffffff", True, True, old=True),
+    "gad": L("#4f6b3a", "#a8782e", "c", "#3a2616", "hood", "#6b5a3a", True, True),
+    "david": L("#8c3b3b", "#d8b45a", "a", "#7a4a22", "crown", "#e8c040", True),
+    "shlomo": L("#5b3b7a", "#d8b45a", "a", "#3a2616", "crown", "#e8c040"),
+    "avigail": L("#8c3b6a", "#e6dcc4", "a", "#3a2616", "veil", "#d8b45a"),
+    "achiya": L("#6b6b6b", "#3a2a1a", "c", "", "hood", "#5a5a5a", True, True, old=True),
+    "ido": L("#a8782e", "#5a3a22", "b", "#3a2616", "turban", "#d8d0bc", True),
+    "shemaya": L("#3b5b8c", "#e6dcc4", "b", "#2a1d14", "turban", "#3b5b8c", True),
+    "azarya": L("#4f8fb8", "#3a2a1a", "b", "#5a3a22", "turban", "#e6dcc4", True),
+    "chanani": L("#7a5a3a", "#8c3b3b", "c", "", "hood", "#7a5a3a", True, True, old=True),
+    "yehu": L("#7a5a3a", "#3b5b8c", "c", "#2a1d14", "turban", "#e6dcc4", True),
+    "yachaziel": L("#ece6d2", "#2f6f6a", "a", "#3a2616", "turban", "#2f6f6a", True),
+    "eliezer": L("#6b5a3a", "#4f8fb8", "b", "#2a1d14", "cap", "#4f8fb8", True),
+    "michayhu": L("#4a4a4a", "#8c3b3b", "c", "#2a1d14", "none", "", True),
+    "ovadyahu": L("#3b5b8c", "#d8b45a", "a", "#3a2616", "turban", "#3b5b8c", True),
+    "elisha": L("#a8782e", "#5a3a22", "b", "#3a2616", "none", "", True, True),
+    "yonah": L("#2f6f6a", "#e6dcc4", "b", "#2a1d14", "hood", "#4f8fb8", True),
+    "hoshea": L("#6b4a6a", "#d8b45a", "b", "#3a2616", "turban", "#d8d0bc", True),
+    "yoel": L("#4f6b3a", "#2a1d14", "c", "#2a1d14", "hood", "#3a3a3a", True),
+    "oded": L("#7a6a4a", "#4f8fb8", "c", "", "turban", "#e6dcc4", True, True, old=True),
+    "amotz": L("#8a6a9a", "#e6dcc4", "a", "", "turban", "#ffffff", True, False, old=True),
+    "michah": L("#8a7a5a", "#4f6b3a", "c", "#5a3a22", "cap", "#5a4a32", True, True),
+    "nachum": L("#3a4a6a", "#d8b45a", "b", "#2a1d14", "turban", "#3a4a6a", True),
+    "chavakuk": L("#6a7a4a", "#e6dcc4", "b", "#3a2616", "hood", "#6a7a4a", True),
+    "tzefanya": L("#5b3b7a", "#e6dcc4", "a", "#2a1d14", "turban", "#5b3b7a", True),
+    "chulda": L("#2f6f6a", "#d8b45a", "a", "#2a1d14", "veil", "#e6dcc4"),
+    "uriya": L("#7a3a3a", "#3a2a1a", "b", "#2a1d14", "none", "", True),
+    "baruch": L("#d8d0bc", "#3b5b8c", "a", "#5a3a22", "cap", "#3b5b8c", True),
+    "neriya": L("#a89a7a", "#3b5b8c", "a", "", "turban", "#d8d0bc", True, False, old=True),
+    "machseya": L("#8a8a7a", "#5a3a22", "b", "", "hood", "#8a8a7a", True, True, old=True),
+    "seraya": L("#3b5b8c", "#d8b45a", "a", "#3a2616", "turban", "#d8b45a", True),
+    "zecharya": L("#d8d0bc", "#4f6b3a", "a", "#3a2616", "turban", "#ffffff", True, True),
+    "malachi": L("#ece6d2", "#8a6a9a", "a", "#2a1d14", "hood", "#8a6a9a", True),
+    "mordechai": L("#5b3b7a", "#e8c040", "a", "#3a2616", "turban", "#5b3b7a", True),
+    "esther": L("#8c3b6a", "#e8c040", "a", "#2a1d14", "crown", "#e8c040"),
+    # ── the people ──
+    "man1": L("#8a6a4a", "#5a3a22", "b", "#2a1d14", "none", "", True),
+    "man2": L("#6b7a8a", "#3a2a1a", "c", "#3a2616", "cap", "#8a7a5a", True),
+    "man3": L("#9a5a3a", "#e6dcc4", "a", "#5a3a22", "turban", "#d8d0bc"),
+    "man4": L("#5a6a3a", "#8c3b3b", "d", "#2a1d14", "none", "", True),
+    "woman1": L("#8c5a6a", "#e6dcc4", "b", "#2a1d14", "veil", "#c9b48a"),
+    "woman2": L("#4f7a8a", "#a8782e", "a", "#3a2616", "veil", "#7a5a3a"),
+    "woman3": L("#a87a3a", "#5a3a22", "c", "#2a1d14", "veil", "#e6dcc4"),
+    "elder": L("#7a6a5a", "#3a2a1a", "b", "", "turban", "#d8d0bc", True, True, old=True),
+    "priest": L("#ece6d2", "#4f8fb8", "a", "#3a2616", "turban", "#ffffff", True),
+    "noble": L("#8c3b3b", "#e8c040", "a", "#2a1d14", "turban", "#e8c040", True),
+    "noblewoman": L("#a83b6a", "#e8c040", "a", "#2a1d14", "veil", "#e8c040"),
+    "merchant": L("#2f6f6a", "#e8c040", "b", "#3a2616", "cap", "#a8782e", True),
+    "soldier": L("#6b5a3a", "#8c3b3b", "b", "#2a1d14", "cap", "#8a8a8a", True),
+    "king": L("#5b2b4a", "#e8c040", "a", "#2a1d14", "crown", "#e8c040", True),
+    "baalprophet": L("#a83b3b", "#2a1d14", "c", "#2a1d14", "cap", "#e8803a", True),
+    "child": L("#c9b48a", "#8c3b3b", "a", "#3a2616", "none", ""),
+    "exile": L("#7a7a6a", "#4a4a3a", "b", "#3a2616", "hood", "#5a5a4a", True),
+    "babylonian": L("#3a4a8a", "#e8c040", "b", "#2a1d14", "cap", "#3a4a8a", True),
+}
+
